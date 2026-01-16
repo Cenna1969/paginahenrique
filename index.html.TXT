@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Vendas - Clone Profissional</title>
+    <!-- Meta Tags para SEO e Compartilhamento -->
+    <meta name="description" content="Descrição poderosa do seu produto aqui.">
+    <meta property="og:title" content="Nome do Seu Produto">
+    <meta property="og:description" content="Descrição para redes sociais.">
+    <meta property="og:image" content="URL_DA_IMAGEM_DESTAQUE.jpg">
+    <meta property="og:url" content="https://seudominio.netlify.app">
+    <!-- Ícone da página -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <!-- Fonte do Google (Inter - similar à usada na página) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Ícones (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS DE CORES & ESTILOS (FÁCEIS DE EDITAR) ===== */
+        :root {
+            /* Cores Principais (Edite aqui) */
+            --cor-fundo: #0a0a0a;
+            --cor-fundo-card: #111111;
+            --cor-texto-primaria: #ffffff;
+            --cor-texto-secundaria: #a1a1aa;
+            --cor-destaque: #dc2626;         /* Vermelho/Vinho para títulos e destaques */
+            --cor-destaque-secundario: #ea580c; /* Laranja para botões e hover */
+            --cor-borda: #2a2a2a;
+
+            /* Espaçamentos */
+            --espacamento-grande: 80px;
+            --espacamento-medio: 50px;
+            --espacamento-pequeno: 25px;
+
+            /* Bordas */
+            --raio-borda: 10px;
+        }
+
+        /* ===== RESET & CONFIGURAÇÕES GERAIS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-primaria);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: var(--espacamento-grande) 0;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== TIPOGRAFIA ===== */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            color: var(--cor-texto-secundaria);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .destaque {
+            color: var(--cor-destaque);
+        }
+        .texto-centralizado {
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: var(--cor-texto-secundaria);
+            font-weight: 400;
+        }
+
+        /* ===== BOTÕES (CTAs) ===== */
+        .botao-cta {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--cor-destaque-secundario), #c2410c);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+            margin-top: 20px;
+        }
+        .botao-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(220, 38, 38, 0.4);
+        }
+
+        /* ===== CABEÇALHO / HERO ===== */
+        .cabecalho {
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+        .cabecalho-selo {
+            color: var(--cor-destaque);
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a1a 0%, var(--cor-fundo) 70%);
+        }
+
+        /* ===== SEÇÃO DE DEPOIMENTOS/COMENTÁRIOS ===== */
+        .secao-comentarios {
+            background-color: var(--cor-fundo-card);
+            border-top: 1px solid var(--cor-borda);
+            border-bottom: 1px solid var(--cor-borda);
+        }
+        .comentarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .card-comentario {
+            background-color: #1a1a1a;
+            padding: 25px;
+            border-radius: var(--raio-borda);
+            border-left: 4px solid var(--cor-destaque);
+        }
+        .comentario-cabecalho {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .comentario-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #333;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #aaa;
+        }
+        .comentario-info h4 {
+            margin-bottom: 5px;
+        }
+        .comentario-info .data {
+            font-size: 0.9rem;
+            color: var(--cor-texto-secundaria);
+        }
+        .comentario-texto {
+            font-style: italic;
+            line-height: 1.7;
+        }
+        .comentario-reacoes {
+            margin-top: 15px;
+            color: var(--cor-texto-secundaria);
+            font-size: 0.9rem;
+        }
+
+        /* ===== SEÇÃO BENEFÍCIOS / ANTES vs DEPOIS ===== */
+        .comparacao-colunas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        @media (max-width: 768px) {
+            .comparacao-colunas {
+                grid-template-columns: 1fr;
+            }
+        }
+        .coluna {
+            padding: 30px;
+            border-radius: var(--raio-borda);
+        }
+        .coluna.antes {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+        .coluna.depois {
+            background-color: #111;
+            border: 1px solid var(--cor-destaque);
+            position: relative;
+        }
+        .coluna.depois::before {
+            content: "COM O SISTEMA";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: var(--cor-destaque);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .lista-beneficios {
+            list-style: none;
+        }
+        .lista-beneficios li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #333;
+            display: flex;
+            align-items: center;
+        }
+        .lista-beneficios li:before {
+            content: "✓";
+            color: var(--cor-destaque-secundario);
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* ===== SEÇÃO DE OFERTA / PRODUTO ===== */
+        .secao-oferta {
+            text-align: center;
+            background-color: var(--cor-fundo-card);
+            border-radius: var(--raio-borda);
+            padding: 60px 40px;
+            margin: 60px auto;
+            border: 1px solid var(--cor-borda);
+            max-width: 900px;
+        }
+        .selos-garantia {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .selo {
+            text-align: center;
+        }
+        .selo i {
+            font-size: 2.5rem;
+            color: var(--cor-destaque-secundario);
+            margin-bottom: 10px;
+        }
+        .selo p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--cor-texto-primaria);
+        }
+
+        /* ===== SEÇÃO FAQ ===== */
+        .faq-lista {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--cor-borda);
+            padding: 25px 0;
+            cursor: pointer;
+        }
+        .faq-pergunta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .faq-resposta {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: var(--cor-texto-secundaria);
+            padding-top: 0;
+        }
+        .faq-item.ativo .faq-resposta {
+            max-height: 300px;
+            padding-top: 15px;
+        }
+        .faq-item.ativo .faq-seta {
+            transform: rotate(180deg);
+        }
+        .faq-seta {
+            transition: transform 0.3s ease;
+            color: var(--cor-destaque);
+        }
+
+        /* ===== RODAPÉ ===== */
+        .rodape {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--cor-borda);
+            color: var(--cor-texto-secundaria);
+            font-size: 0.9rem;
+        }
+        .rodape-links {
+            margin-top: 20px;
+        }
+        .rodape-links a {
+            color: var(--cor-texto-secundaria);
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        .rodape-links a:hover {
+            color: var(--cor-texto-primaria);
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.3rem; }
+            section { padding: 60px 0; }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.3rem; }
+            h2 { font-size: 1.9rem; }
+            .comentarios-grid { grid-template-columns: 1fr; }
+            .botao-cta { padding: 16px 35px; font-size: 1.1rem; }
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 0 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO COM SELO -->
+    <header class="cabecalho">
+        <div class="container">
+            <div class="cabecalho-selo">◆ ACESSO RESTRITO ◆</div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO HERO (PRINCIPAL) -->
+    <section class="hero">
+        <div class="container texto-centralizado">
+            <h1>O Sistema que <span class="destaque">transforma resultados</span></h1>
+            <p class="subtitulo">Isso não é teoria. É um método validado, um padrão estruturado para quem quer performance real.</p>
+            <a href="#oferta" class="botao-cta">QUERO ACESSO IMEDIATO</a>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DO PROBLEMA -->
+    <section>
+        <div class="container texto-centralizado">
+            <h2>O problema não é o mercado.<br>É a <span class="destaque">estratégia</span> que você usa.</h2>
+            <p class="subtitulo">Ficar invisível, perder oportunidades, ver os concorrentes vencerem... Tudo isso tem uma causa raiz.</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE DEPOIMENTOS (COMENTÁRIOS) -->
+    <section class="secao-comentarios">
+        <div class="container">
+            <h2 class="texto-centralizado">Isso não é teoria. <span class="destaque">É padrão.</span></h2>
+            <div class="comentarios-grid" id="comentariosContainer">
+                <!-- Os comentários serão inseridos aqui pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DA SOLUÇÃO ("O CÓDIGO") -->
+    <section>
+        <div class="container texto-centralizado">
+            <h2>O sistema age na <span class="destaque">raiz</span>.</h2>
+            <p class="subtitulo">Uma estrutura lógica. Um método invisível para os outros, mas poderoso para você.</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE BENEFÍCIOS / ANTES vs DEPOIS -->
+    <section>
+        <div class="container">
+            <h2 class="texto-centralizado">Esse é o profissional que <span class="destaque">você vai se tornar</span></h2>
+            <div class="comparacao-colunas">
+                <div class="coluna antes">
+                    <h3>O Comum</h3>
+                    <ul class="lista-beneficios">
+                        <li>Resultados inconsistentes</li>
+                        <li>Estratégia desorganizada</li>
+                        <li>Invisível no mercado</li>
+                        <li>Frustração constante</li>
+                    </ul>
+                </div>
+                <div class="coluna depois">
+                    <h3>Com o Sistema</h3>
+                    <ul class="lista-beneficios">
+                        <li>Resultados previsíveis e escaláveis</li>
+                        <li>Estrutura clara e aplicável</li>
+                        <li>Presença e autoridade</li>
+                        <li>Controle e confiança</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DA OFERTA (PRODUTO) -->
+    <section id="oferta">
+        <div class="container">
+            <div class="secao-oferta">
+                <h2>O <span class="destaque">Sistema.</span></h2>
+                <p class="subtitulo">Estrutura completa. Acesso vitalício. Suporte.</p>
+
+                <div class="selos-garantia">
+                    <div class="selo">
+                        <i class="fas fa-lock"></i>
+                        <p>Compra 100% Segura</p>
+                    </div>
+                    <div class="selo">
+                        <i class="fas fa-bolt"></i>
+                        <p>Acesso Imediato</p>
+                    </div>
+                    <div class="selo">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Garantia de 7 Dias</p>
+                    </div>
+                </div>
+
+                <h3>O que você vai receber:</h3>
+                <ul class="lista-beneficios" style="border: none; text-align: left; max-width: 600px; margin: 30px auto;">
+                    <li>Módulo 1: Fundamentos da Estrutura Vencedora</li>
+                    <li>Módulo 2: Técnicas de Aplicação Prática</li>
+                    <li>Módulo 3: Casos Reais e Análises</li>
+                    <li>Acesso ao Grupo VIP de Alunos</li>
+                    <li>Atualizações Vitalícias do Conteúdo</li>
+                    <li>Suporte por Email Prioritário</li>
+                </ul>
+
+                <a href="#" class="botao-cta">SIM, QUERO MEU ACESSO AGORA!</a>
+                <p style="font-size: 0.9rem; margin-top: 20px;">⚠️ OFERTA POR TEMPO LIMITADO</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE FAQ (PERGUNTAS FREQUENTES) -->
+    <section>
+        <div class="container">
+            <h2 class="texto-centralizado">Perguntas <span class="destaque">Frequentes</span></h2>
+            <!-- CORREÇÃO APLICADA AQUI: div .faq-lista adicionada -->
+            <div class="faq-lista">
+                <div class="faq-item">
+                    <div class="faq-pergunta">
+                        Como recebo o acesso?
+                        <i class="fas fa-chevron-down faq-seta"></i>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>O acesso é imediato e 100% digital. Após a confirmação do pagamento, você recebe um email com login e senha para a área de membros.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-pergunta">
+                        A garantia de 7 dias é real?
+                        <i class="fas fa-chevron-down faq-seta"></i>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>Sim. Você tem 7 dias para testar. Se achar que o sistema não é para você, basta enviar um email que devolvemos 100% do seu investimento, sem questionamentos.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-pergunta">
+                        Para quem é este sistema?
+                        <i class="fas fa-chevron-down faq-seta"></i>
+                    </div>
+                    <div class="faq-resposta">
+                        <p>Para qualquer profissional que queira uma estrutura clara para obter resultados consistentes e escaláveis, saindo do lugar comum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="container">
+            <p>© <span id="anoAtual">2026</span> Nome da Sua Marca. Todos os direitos reservados.</p>
+            <p>Este site não é afiliado a qualquer plataforma de redes sociais.</p>
+            <div class="rodape-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PARA INTERATIVIDADES -->
+    <script>
+        // [DYNAMIC CONTENT] - Insere os comentários na página
+        const comentariosData = [
+            { nome: "Lucas Neves Silva", texto: "A estrutura do sistema é incrível. Em poucas semanas já pude aplicar e ver uma diferença clara na organização e nos resultados. Recomendo!", tempo: "1 d", likes: "87" },
+            { nome: "Flavio Santos", texto: "Quero adquirir, mas quero tirar uma dúvida antes com uns alunos, pode me responder ai no seu pv amigo?", tempo: "1 d" },
+            { nome: "Sandro Almeida", texto: "Sério, depois de anos tentando métodos complexos, a simplicidade e lógica deste sistema fizeram toda a diferença na minha performance.", tempo: "1 d", likes: "59" },
+            { nome: "João Pablo", texto: "Adquiri há três dias e já consegui aplicar uma das técnicas mais simples com um cliente. O feedback foi imediato e positivo!", tempo: "1 d", likes: "6" },
+            { nome: "Saulo Blant", texto: "Estava perdido na minha carreira. Este sistema me deu um norte, uma metodologia. Hoje tenho clareza e confiança no que faço.", tempo: "2 d", likes: "26" },
+            { nome: "Pablo Novaes", texto: "Super indico. Se você quer ter consistência e autoridade no que faz, este é o caminho. Não é mais uma teoria, é um guia prático.", tempo: "13 h", likes: "38" }
+        ];
+
+        function renderizarComentarios() {
+            const container = document.getElementById('comentariosContainer');
+            container.innerHTML = comentariosData.map(comentario => `
+                <div class="card-comentario">
+                    <div class="comentario-cabecalho">
+                        <div class="comentario-avatar">${comentario.nome.charAt(0)}</div>
+                        <div class="comentario-info">
+                            <h4>${comentario.nome}</h4>
+                            <div class="data">${comentario.tempo}</div>
+                        </div>
+                    </div>
+                    <p class="comentario-texto">${comentario.texto}</p>
+                    ${comentario.likes ? `<div class="comentario-reacoes">💬 ${comentario.likes}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // [INTERACTION] - FAQ Accordion (Abrir/Fechar)
+        function configurarFAQ() {
+            const itensFAQ = document.querySelectorAll('.faq-item');
+            itensFAQ.forEach(item => {
+                const pergunta = item.querySelector('.faq-pergunta');
+                pergunta.addEventListener('click', () => {
+                    // Fecha os outros itens abertos
+                    itensFAQ.forEach(outroItem => {
+                        if (outroItem !== item && outroItem.classList.contains('ativo')) {
+                            outroItem.classList.remove('ativo');
+                        }
+                    });
+                    // Abre/fecha o item clicado
+                    item.classList.toggle('ativo');
+                });
+            });
+        }
+
+        // [UTILITY] - Atualiza o ano no rodapé
+        function atualizarAnoRodape() {
+            document.getElementById('anoAtual').textContent = new Date().getFullYear();
+        }
+
+        // [CORE] - Inicializa tudo quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página de Vendas Clonada - Pronta para personalização!');
+            renderizarComentarios();
+            configurarFAQ();
+            atualizarAnoRodape();
+        });
+    </script>
+</body>
+</html>
